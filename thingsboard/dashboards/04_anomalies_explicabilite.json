@@ -1,0 +1,980 @@
+{
+  "title": "Anomalies et explicabilité",
+  "name": "Anomalies et explicabilité",
+  "image": null,
+  "mobileHide": false,
+  "mobileOrder": null,
+  "configuration": {
+    "description": "Choisir un équipement ou une interface, puis une source d’anomalies pour consulter le détail des événements et des contributions SHAP.",
+    "widgets": {
+      "2bc4445d-2116-4d91-bd37-71b2c148a59a": {
+        "typeFullFqn": "system.cards.entities_table",
+        "type": "latest",
+        "config": {
+          "showTitle": true,
+          "backgroundColor": "#FFFFFF",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "4px",
+          "settings": {
+            "entitiesTitle": "1. Choisir un équipement ou une interface",
+            "enableSearch": true,
+            "enableSelectColumnDisplay": true,
+            "enableStickyHeader": true,
+            "enableStickyAction": true,
+            "reserveSpaceForHiddenAction": "true",
+            "displayEntityName": false,
+            "displayEntityLabel": false,
+            "displayEntityType": false,
+            "displayPagination": true,
+            "defaultPageSize": 5,
+            "pageStepCount": 3,
+            "pageStepIncrement": 10,
+            "defaultSortOrder": "displayName",
+            "useRowStyleFunction": false
+          },
+          "title": "1. Choisir un équipement ou une interface",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "padding": "5px 10px 5px 10px"
+          },
+          "showLegend": false,
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "e0788e8f-002d-4c79-b782-d6b69c302cc8",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "displayName",
+                  "type": "entityField",
+                  "label": "Équipement / interface",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "180px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "entity_kind",
+                  "type": "attribute",
+                  "label": "Catégorie",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "100px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "device_id",
+                  "type": "attribute",
+                  "label": "Équipement",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "120px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "if_name",
+                  "type": "attribute",
+                  "label": "Interface",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "100px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                }
+              ]
+            }
+          ],
+          "configMode": "basic",
+          "actions": {
+            "actionCellButton": [
+              {
+                "id": "7dd1a52b-1cc2-4751-8aeb-f60fd83966f8",
+                "name": "Sélectionner",
+                "icon": "visibility",
+                "type": "updateDashboardState",
+                "targetDashboardStateId": "default",
+                "openRightLayout": false,
+                "setEntityId": true,
+                "stateEntityParamName": "target",
+                "openInSeparateDialog": false,
+                "openInPopover": false,
+                "useShowCondition": false
+              }
+            ]
+          },
+          "showTitleIcon": false,
+          "titleIcon": "list",
+          "iconColor": null,
+          "borderRadius": "12px",
+          "noDataDisplayMessage": "Aucune donnée disponible pour cette sélection"
+        },
+        "id": "2bc4445d-2116-4d91-bd37-71b2c148a59a",
+        "row": 0,
+        "col": 0,
+        "sizeX": 12,
+        "sizeY": 7
+      },
+      "25510360-7491-453d-b54b-ac16437aa763": {
+        "typeFullFqn": "system.cards.entities_table",
+        "type": "latest",
+        "config": {
+          "showTitle": true,
+          "backgroundColor": "#FFFFFF",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "4px",
+          "settings": {
+            "entitiesTitle": "2. Choisir la méthode de détection",
+            "enableSearch": true,
+            "enableSelectColumnDisplay": true,
+            "enableStickyHeader": true,
+            "enableStickyAction": true,
+            "reserveSpaceForHiddenAction": "true",
+            "displayEntityName": false,
+            "displayEntityLabel": false,
+            "displayEntityType": false,
+            "displayPagination": true,
+            "defaultPageSize": 5,
+            "pageStepCount": 3,
+            "pageStepIncrement": 10,
+            "defaultSortOrder": "displayName",
+            "useRowStyleFunction": false
+          },
+          "title": "2. Choisir la méthode de détection",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "padding": "5px 10px 5px 10px"
+          },
+          "showLegend": false,
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "dc6145fe-e830-4960-b7f1-1d4c3ed7e506",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "detection_method",
+                  "type": "attribute",
+                  "label": "Méthode",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "160px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "category",
+                  "type": "attribute",
+                  "label": "Catégorie",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "100px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "device_id",
+                  "type": "attribute",
+                  "label": "Équipement",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "100px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "if_name",
+                  "type": "attribute",
+                  "label": "Interface",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "100px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                }
+              ]
+            }
+          ],
+          "configMode": "basic",
+          "actions": {
+            "actionCellButton": [
+              {
+                "id": "82a47692-8173-4778-b624-a833e0cd3834",
+                "name": "Sélectionner",
+                "icon": "visibility",
+                "type": "updateDashboardState",
+                "targetDashboardStateId": "default",
+                "openRightLayout": false,
+                "setEntityId": true,
+                "stateEntityParamName": "anomaly",
+                "openInSeparateDialog": false,
+                "openInPopover": false,
+                "useShowCondition": false
+              }
+            ]
+          },
+          "showTitleIcon": false,
+          "titleIcon": "list",
+          "iconColor": null,
+          "borderRadius": "12px",
+          "noDataDisplayMessage": "Aucune donnée disponible pour cette sélection"
+        },
+        "id": "25510360-7491-453d-b54b-ac16437aa763",
+        "row": 0,
+        "col": 12,
+        "sizeX": 12,
+        "sizeY": 7
+      },
+      "8f9849eb-1f26-441c-9c21-11cc088e783d": {
+        "typeFullFqn": "system.cards.timeseries_table",
+        "type": "timeseries",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "3c666c93-38b3-483b-af0d-8d84b9afbe33",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "observed_at",
+                  "type": "timeseries",
+                  "label": "Date et heure de collecte",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "200px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "detected_at",
+                  "type": "timeseries",
+                  "label": "Date et heure de détection",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "200px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "device_id",
+                  "type": "timeseries",
+                  "label": "Équipement",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "100px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "if_name",
+                  "type": "timeseries",
+                  "label": "Interface",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "100px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "category",
+                  "type": "timeseries",
+                  "label": "Catégorie",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "120px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "anomaly_type",
+                  "type": "timeseries",
+                  "label": "Nature de l’anomalie",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "220px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "detection_method",
+                  "type": "timeseries",
+                  "label": "Méthode",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "150px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "anomaly_score",
+                  "type": "timeseries",
+                  "label": "Score d’anomalie",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "120px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 6
+                },
+                {
+                  "name": "metric_name",
+                  "type": "timeseries",
+                  "label": "Caractéristique principale",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "190px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "metric_value",
+                  "type": "timeseries",
+                  "label": "Valeur de la caractéristique",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "180px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 6
+                },
+                {
+                  "name": "threshold",
+                  "type": "timeseries",
+                  "label": "Seuil de décision",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "120px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 6
+                },
+                {
+                  "name": "base_value",
+                  "type": "timeseries",
+                  "label": "Valeur de référence SHAP",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "160px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 6
+                },
+                {
+                  "name": "cycle_id",
+                  "type": "timeseries",
+                  "label": "Cycle de collecte",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "140px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 0
+                },
+                {
+                  "name": "anomaly_id",
+                  "type": "timeseries",
+                  "label": "Identifiant",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "260px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#FFFFFF",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "enableSearch": true,
+            "enableSelectColumnDisplay": true,
+            "enableStickyHeader": true,
+            "enableStickyAction": true,
+            "showCellActionsMenu": true,
+            "reserveSpaceForHiddenAction": "true",
+            "showTimestamp": false,
+            "dateFormat": {
+              "format": "yyyy-MM-dd HH:mm:ss"
+            },
+            "displayPagination": true,
+            "useEntityLabel": false,
+            "defaultPageSize": 10,
+            "pageStepCount": 3,
+            "pageStepIncrement": 10,
+            "hideEmptyLines": true,
+            "disableStickyHeader": false,
+            "useRowStyleFunction": false,
+            "rowStyleFunction": "",
+            "sortOrder": {
+              "property": "createdTime",
+              "direction": "DESC"
+            }
+          },
+          "title": "Historique des anomalies détectées",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "padding": "5px 10px 5px 10px"
+          },
+          "useDashboardTimewindow": true,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "showTitleIcon": false,
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "configMode": "basic",
+          "titleFont": null,
+          "titleColor": null,
+          "titleIcon": null,
+          "borderRadius": "12px",
+          "noDataDisplayMessage": "Aucune donnée disponible pour cette sélection"
+        },
+        "id": "8f9849eb-1f26-441c-9c21-11cc088e783d",
+        "row": 7,
+        "col": 0,
+        "sizeX": 24,
+        "sizeY": 9
+      },
+      "ea1b4a20-4ec6-44f1-9415-90588e0e6571": {
+        "typeFullFqn": "system.cards.timeseries_table",
+        "type": "timeseries",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "3c666c93-38b3-483b-af0d-8d84b9afbe33",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "observed_at",
+                  "type": "timeseries",
+                  "label": "Date de collecte",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "200px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "detected_at",
+                  "type": "timeseries",
+                  "label": "Date de détection",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "200px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "feature_contributions",
+                  "type": "timeseries",
+                  "label": "Contributions SHAP (détail JSON)",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "600px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "detection_details",
+                  "type": "timeseries",
+                  "label": "Résultat du module à règles (détail JSON)",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "600px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "model_name",
+                  "type": "timeseries",
+                  "label": "Modèle",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "150px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "model_version",
+                  "type": "timeseries",
+                  "label": "Version du modèle",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "300px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#FFFFFF",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "enableSearch": true,
+            "enableSelectColumnDisplay": true,
+            "enableStickyHeader": true,
+            "enableStickyAction": true,
+            "showCellActionsMenu": true,
+            "reserveSpaceForHiddenAction": "true",
+            "showTimestamp": false,
+            "dateFormat": {
+              "format": "yyyy-MM-dd HH:mm:ss"
+            },
+            "displayPagination": true,
+            "useEntityLabel": false,
+            "defaultPageSize": 10,
+            "pageStepCount": 3,
+            "pageStepIncrement": 10,
+            "hideEmptyLines": true,
+            "disableStickyHeader": false,
+            "useRowStyleFunction": false,
+            "rowStyleFunction": "",
+            "sortOrder": {
+              "property": "createdTime",
+              "direction": "DESC"
+            }
+          },
+          "title": "Explications et résultats de détection",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "padding": "5px 10px 5px 10px"
+          },
+          "useDashboardTimewindow": true,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "showTitleIcon": false,
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "configMode": "basic",
+          "titleFont": null,
+          "titleColor": null,
+          "titleIcon": null,
+          "borderRadius": "12px",
+          "noDataDisplayMessage": "Aucune donnée disponible pour cette sélection"
+        },
+        "id": "ea1b4a20-4ec6-44f1-9415-90588e0e6571",
+        "row": 16,
+        "col": 0,
+        "sizeX": 24,
+        "sizeY": 8
+      },
+      "946f3b94-260c-4977-9b74-9e0a68b8d50b": {
+        "typeFullFqn": "system.cards.timeseries_table",
+        "type": "timeseries",
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "3c666c93-38b3-483b-af0d-8d84b9afbe33",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "observed_at",
+                  "type": "timeseries",
+                  "label": "Date de collecte",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "200px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": null
+                },
+                {
+                  "name": "shap_cpu_pct",
+                  "type": "timeseries",
+                  "label": "Contribution CPU",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "165px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 6
+                },
+                {
+                  "name": "shap_ram_pct",
+                  "type": "timeseries",
+                  "label": "Contribution RAM",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "165px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 6
+                },
+                {
+                  "name": "shap_latency_avg_ms",
+                  "type": "timeseries",
+                  "label": "Contribution latence",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "165px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 6
+                },
+                {
+                  "name": "shap_packet_loss_pct",
+                  "type": "timeseries",
+                  "label": "Contribution perte de paquets",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "165px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 6
+                },
+                {
+                  "name": "shap_rtt_variation_ms",
+                  "type": "timeseries",
+                  "label": "Contribution RTT",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "165px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 6
+                },
+                {
+                  "name": "shap_utilization_in_pct",
+                  "type": "timeseries",
+                  "label": "Contribution utilisation entrante",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "165px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 6
+                },
+                {
+                  "name": "shap_utilization_out_pct",
+                  "type": "timeseries",
+                  "label": "Contribution utilisation sortante",
+                  "color": "#2563EB",
+                  "settings": {
+                    "columnWidth": "165px",
+                    "useCellStyleFunction": false,
+                    "useCellContentFunction": false
+                  },
+                  "units": null,
+                  "decimals": 6
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#FFFFFF",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "enableSearch": true,
+            "enableSelectColumnDisplay": true,
+            "enableStickyHeader": true,
+            "enableStickyAction": true,
+            "showCellActionsMenu": true,
+            "reserveSpaceForHiddenAction": "true",
+            "showTimestamp": false,
+            "dateFormat": {
+              "format": "yyyy-MM-dd HH:mm:ss"
+            },
+            "displayPagination": true,
+            "useEntityLabel": false,
+            "defaultPageSize": 10,
+            "pageStepCount": 3,
+            "pageStepIncrement": 10,
+            "hideEmptyLines": true,
+            "disableStickyHeader": false,
+            "useRowStyleFunction": false,
+            "rowStyleFunction": "",
+            "sortOrder": {
+              "property": "createdTime",
+              "direction": "DESC"
+            }
+          },
+          "title": "Contributions individuelles SHAP — si disponibles",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "padding": "5px 10px 5px 10px"
+          },
+          "useDashboardTimewindow": true,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {},
+          "showTitleIcon": false,
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "configMode": "basic",
+          "titleFont": null,
+          "titleColor": null,
+          "titleIcon": null,
+          "borderRadius": "12px",
+          "noDataDisplayMessage": "Aucune donnée disponible pour cette sélection"
+        },
+        "id": "946f3b94-260c-4977-9b74-9e0a68b8d50b",
+        "row": 24,
+        "col": 0,
+        "sizeX": 24,
+        "sizeY": 7
+      }
+    },
+    "states": {
+      "default": {
+        "name": "Anomalies et explicabilité",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "2bc4445d-2116-4d91-bd37-71b2c148a59a": {
+                "sizeX": 12,
+                "sizeY": 7,
+                "row": 0,
+                "col": 0
+              },
+              "25510360-7491-453d-b54b-ac16437aa763": {
+                "sizeX": 12,
+                "sizeY": 7,
+                "row": 0,
+                "col": 12
+              },
+              "8f9849eb-1f26-441c-9c21-11cc088e783d": {
+                "sizeX": 24,
+                "sizeY": 9,
+                "row": 7,
+                "col": 0
+              },
+              "ea1b4a20-4ec6-44f1-9415-90588e0e6571": {
+                "sizeX": 24,
+                "sizeY": 8,
+                "row": 16,
+                "col": 0
+              },
+              "946f3b94-260c-4977-9b74-9e0a68b8d50b": {
+                "sizeX": 24,
+                "sizeY": 7,
+                "row": 24,
+                "col": 0
+              }
+            },
+            "gridSettings": {
+              "layoutType": "default",
+              "backgroundColor": "#eeeeee",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": true,
+              "backgroundSizeMode": "100%"
+            }
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "e0788e8f-002d-4c79-b782-d6b69c302cc8": {
+        "id": "e0788e8f-002d-4c79-b782-d6b69c302cc8",
+        "alias": "Équipements et interfaces",
+        "filter": {
+          "type": "relationsQuery",
+          "resolveMultiple": true,
+          "rootStateEntity": false,
+          "stateEntityParamName": null,
+          "defaultStateEntity": null,
+          "rootEntity": {
+            "entityType": "DEVICE",
+            "id": "e59be670-0006-11f2-8507-814391db0783"
+          },
+          "direction": "FROM",
+          "maxLevel": 2,
+          "fetchLastLevelOnly": false,
+          "filters": [
+            {
+              "relationType": "Contains",
+              "entityTypes": [
+                "DEVICE"
+              ]
+            }
+          ]
+        }
+      },
+      "dc6145fe-e830-4960-b7f1-1d4c3ed7e506": {
+        "id": "dc6145fe-e830-4960-b7f1-1d4c3ed7e506",
+        "alias": "Anomalies de la cible",
+        "filter": {
+          "type": "relationsQuery",
+          "resolveMultiple": true,
+          "rootStateEntity": true,
+          "stateEntityParamName": "target",
+          "defaultStateEntity": null,
+          "rootEntity": null,
+          "direction": "FROM",
+          "maxLevel": 1,
+          "fetchLastLevelOnly": false,
+          "filters": [
+            {
+              "relationType": "Anomalies",
+              "entityTypes": [
+                "DEVICE"
+              ]
+            }
+          ]
+        }
+      },
+      "3c666c93-38b3-483b-af0d-8d84b9afbe33": {
+        "id": "3c666c93-38b3-483b-af0d-8d84b9afbe33",
+        "alias": "Source d’anomalies sélectionnée",
+        "filter": {
+          "type": "stateEntity",
+          "resolveMultiple": false,
+          "stateEntityParamName": "anomaly",
+          "defaultStateEntity": null
+        }
+      }
+    },
+    "filters": {},
+    "timewindow": {
+      "selectedTab": 0,
+      "realtime": {
+        "realtimeType": 0,
+        "timewindowMs": 86400000,
+        "interval": 30000
+      },
+      "history": {
+        "historyType": 0,
+        "timewindowMs": 86400000,
+        "interval": 30000
+      },
+      "aggregation": {
+        "type": "NONE",
+        "limit": 50000
+      }
+    },
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": false,
+      "showDashboardsSelect": true,
+      "showEntitiesSelect": true,
+      "showDashboardTimewindow": true,
+      "showDashboardExport": true,
+      "toolbarAlwaysOpen": true
+    }
+  },
+  "resources": []
+}
