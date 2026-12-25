@@ -1,0 +1,3 @@
+PyYAML
+-r cloud/scripts/requirements_mqtt_python.txt
+-r cloud/thingsboard/requirements.txt

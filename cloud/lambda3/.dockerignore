@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!lambda_handler.py
+!rule_based_detector.py
+!features.py
+!shap_explainer.py
+!db_common.py
+!global-bundle.pem
+!Dockerfile

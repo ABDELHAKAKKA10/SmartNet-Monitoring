@@ -1,0 +1,64 @@
+# Python
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Compilation
+build/
+dist/
+*.bin
+*.elf
+*.map
+*.zip
+*.7z
+
+# Secrets et certificats
+.env
+.env.*
+!.env.example
+aws_iot_secrets.h
+.netsentinel/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.example.tfvars.json
+crash.log
+
+# Containerlab
+/clab-*/
+
+# Fichiers temporaires
+.runtime/
+*.log
+*.pid
+*.jsonl
+*.backup
+*.bak
+*.sauvegarde
+*:Zone.Identifier
+
+# Intelligence artificielle
+/cloud/ai/data/
+/cloud/ai/models/
+/cloud/ai/background/
+
+# ThingsBoard
+/cloud/thingsboard/checkpoint.json
+/cloud/thingsboard/widget_templates.json
+
+# Éditeurs
+.vscode/
+.idea/
